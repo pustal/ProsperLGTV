@@ -132,7 +132,7 @@ To debug on the TV, `npm run tv:inspect` opens Chrome DevTools for the running a
 With root access you don't need Developer Mode. Build the package with `npm run package`, then either register the TV with `npx ares-setup-device` using port `22`, user `root` and your SSH key (after that the `tv:*` scripts work), or install over SSH:
 
 ```sh
-scp out/org.prosperlgtv.app_1.0.0_all.ipk root@<TV_IP>:/tmp/prosperlgtv.ipk
+scp out/io.github.pustal.prosperlgtv_1.1.0_all.ipk root@<TV_IP>:/tmp/prosperlgtv.ipk
 ssh root@<TV_IP> "luna-send -i -f luna://com.webos.appInstallService/dev/install '{\"id\":\"com.ares.defaultName\",\"ipkUrl\":\"/tmp/prosperlgtv.ipk\",\"subscribe\":true}'"
 ```
 
@@ -142,6 +142,10 @@ The `.ipk` includes a small webOS JS service ([`services/helper`](services/helpe
 
 1. **Downloading playlists from servers without CORS headers.** Browsers won't let a web page read those; Node on the TV can. The app tries a direct download first and only falls back to the service. The file is passed back in chunks and never written to disk.
 2. **Explaining failed channels.** The TV's `<video>` element only reports a generic error. The service requests the stream address the way the player does and reports the HTTP status, content type and DRM markers.
+
+### From 1.0.0 or earlier: a new app ID
+
+Since 1.1.0 the app's ID is `io.github.pustal.prosperlgtv` (it was `org.prosperlgtv.app`), as the webOS Homebrew Channel asks for IDs under a domain the author owns. The TV treats it as a new app, installed next to the old one, and the old app's settings are not carried over: set it up again, then remove the old app.
 
 ## Develop in a desktop browser
 
@@ -177,7 +181,7 @@ tests/                       parser and model tests
 
 ## Homebrew Channel
 
-`npm run package` also writes `out/org.prosperlgtv.app.manifest.json`. Upload it to each GitHub release together with the `.ipk`. The app is listed in [pustal/webos-repo](https://github.com/pustal/webos-repo) (add `https://pustal.github.io/webos-repo/api/apps.json` in the Homebrew Channel under Settings → Add repository), which always points at the latest release here. [`homebrew/org.prosperlgtv.app.yml`](homebrew/org.prosperlgtv.app.yml) is the same listing, in the format of the official [webOS Homebrew Channel apps-repo](https://github.com/webosbrew/apps-repo).
+`npm run package` also writes `out/io.github.pustal.prosperlgtv.manifest.json`. Upload it to each GitHub release together with the `.ipk`. The app is listed in [pustal/webos-repo](https://github.com/pustal/webos-repo) (add `https://pustal.github.io/webos-repo/api/apps.json` in the Homebrew Channel under Settings → Add repository), which always points at the latest release here. [`homebrew/io.github.pustal.prosperlgtv.yml`](homebrew/io.github.pustal.prosperlgtv.yml) is the same listing, in the format of the official [webOS Homebrew Channel apps-repo](https://github.com/webosbrew/apps-repo).
 
 ## Credits
 

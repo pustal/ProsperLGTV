@@ -1,6 +1,6 @@
 {
-  "id": "org.prosperlgtv.app",
-  "version": "1.0.0",
+  "id": "io.github.pustal.prosperlgtv",
+  "version": "1.1.0",
   "vendor": "Prosper LG TV",
   "type": "web",
   "main": "index.html",

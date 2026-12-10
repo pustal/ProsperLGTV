@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Writes the Homebrew Channel manifest for the package built by
- * `npm run package`: out/org.prosperlgtv.app.manifest.json.
+ * `npm run package`: out/io.github.pustal.prosperlgtv.manifest.json.
  *
  * The webOS Homebrew Channel (https://github.com/webosbrew/apps-repo) reads
  * this file from the latest GitHub release to find the current version and
  * its .ipk. Upload both files to the same release:
  *
- *   out/org.prosperlgtv.app_<version>_all.ipk
- *   out/org.prosperlgtv.app.manifest.json
+ *   out/io.github.pustal.prosperlgtv_<version>_all.ipk
+ *   out/io.github.pustal.prosperlgtv.manifest.json
  *
  * `ipkUrl` is relative to the manifest, so it always points at the .ipk of
  * the same release. `ipkHash` is the SHA-256 of that exact file: rebuild the

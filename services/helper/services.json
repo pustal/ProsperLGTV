@@ -1,9 +1,9 @@
 {
-  "id": "org.prosperlgtv.app.service",
+  "id": "io.github.pustal.prosperlgtv.service",
   "description": "Prosper LG TV network helper",
   "services": [
     {
-      "name": "org.prosperlgtv.app.service",
+      "name": "io.github.pustal.prosperlgtv.service",
       "description": "Downloads playlists from servers without CORS headers and diagnoses failed streams."
     }
   ]

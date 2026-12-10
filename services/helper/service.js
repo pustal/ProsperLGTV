@@ -1,6 +1,6 @@
 /**
  * webOS JS service entry point: Prosper LG TV's network helper, on the luna bus
- * as luna://org.prosperlgtv.app.service/<method>.
+ * as luna://io.github.pustal.prosperlgtv.service/<method>.
  *
  * Methods
  * -------

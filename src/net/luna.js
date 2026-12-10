@@ -12,7 +12,7 @@
  * requests and less detailed messages.
  */
 
-export const SERVICE_ID = 'org.prosperlgtv.app.service';
+export const SERVICE_ID = 'io.github.pustal.prosperlgtv.service';
 
 /** True when running on webOS (the luna bus is available). */
 export function hasLunaBus() {
